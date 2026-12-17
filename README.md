@@ -103,7 +103,7 @@ Measured on 2026-12-17 (macOS, Node 24.13, `@modelcontextprotocol/server` 2.5.0,
 
 Manual check of the compiled server (`node dist/index.js`): `/healthz` answers `ok`, the RFC 9728 document is served, `/mcp` without a token returns `401` with `resource_metadata`, a foreign `Host` gets `403`, and the process refuses to start without `DEMO_PASSWORD`.
 
-The Docker image was **not** built locally for this write-up (the local Docker daemon was unresponsive); the CI workflow builds it on every push.
+The Docker image builds locally (185 MB, runs as the non-root `node` user), and `/healthz` plus the RFC 9728 metadata document answer correctly from the container; the CI workflow builds it on every push.
 
 ## Deploy notes
 
